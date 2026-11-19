@@ -1,16 +1,37 @@
-
 import {
   motion,
   useMotionValue,
-  useSpring
+  useSpring,
+  useReducedMotion
 } from 'motion/react';
 
 import SwapTextCard from '../components/SwapTextCard';
 import Button from '../components/Button';
+import heroImage from '../assets/hero.png';
 
 import '../styles/hero.css';
 
+/* Turns a sentence into separate animated words.
+   Wrappers are <b> (not <span>) so they never pick up
+   any ".hero h1 span" colour rule from hero.css. */
+function Words({ text, variants }) {
+  const words = text.split(' ');
+
+  return words.map((word, index) => (
+    <b key={`${word}-${index}`} className="hero-word-group">
+      <b className="hero-word-mask">
+        <motion.b className="hero-word" variants={variants}>
+          {word}
+        </motion.b>
+      </b>
+      {index < words.length - 1 ? ' ' : null}
+    </b>
+  ));
+}
+
 function Hero() {
+  const reduceMotion = useReducedMotion();
+
   const frameX = useSpring(useMotionValue(0), {
     stiffness: 100,
     damping: 20
@@ -51,24 +72,57 @@ function Hero() {
     imageY.set(0);
   };
 
+  /* Heading animation: words appear one after another */
+  const headingVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: reduceMotion ? 0 : 0.09,
+        delayChildren: 0.2
+      }
+    }
+  };
+
+  const wordVariants = reduceMotion
+    ? {
+        hidden: { opacity: 0 },
+        show: { opacity: 1, transition: { duration: 0.3 } }
+      }
+    : {
+        hidden: { y: '110%' },
+        show: {
+          y: '0%',
+          transition: {
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1]
+          }
+        }
+      };
+
   return (
     <section className="hero" id="home">
-
       <motion.div
         className="hero-content"
-        initial={{ opacity: 0, y: 25 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6 }}
       >
         <p className="hero-label">
           BCA STUDENT · ASPIRING DEVELOPER
         </p>
 
-        <h1>
-          Building ideas
+        <motion.h1
+          variants={headingVariants}
+          initial="hidden"
+          animate="show"
+        >
+          <Words text="Building ideas" variants={wordVariants} />
           <br />
-          into <span>digital experiences.</span>
-        </h1>
+          <Words text="into" variants={wordVariants} />{' '}
+          <span>
+            <Words text="digital experiences." variants={wordVariants} />
+          </span>
+        </motion.h1>
 
         <p className="hero-description">
           I'm Jeevan, a computer applications student
@@ -84,7 +138,6 @@ function Hero() {
         </div>
 
         <div className="hero-buttons">
-
           <Button
             text="Explore My Work"
             href="#projects"
@@ -94,7 +147,6 @@ function Hero() {
           <a href="#contact" className="hero-secondary">
             Get in touch
           </a>
-
         </div>
       </motion.div>
 
@@ -112,7 +164,7 @@ function Hero() {
         />
 
         <motion.img
-          src="/src/assets/hero.png"
+          src={heroImage}
           alt="Jeevan"
           style={{ x: imageX, y: imageY }}
           initial={{ scale: 1.05 }}
@@ -120,7 +172,6 @@ function Hero() {
           transition={{ duration: 1.5, ease: 'easeOut' }}
         />
       </motion.div>
-
     </section>
   );
 }

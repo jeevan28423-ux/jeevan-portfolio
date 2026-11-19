@@ -27,9 +27,9 @@ const logoMap = {
 function Skills() {
   return (
     <section className="skills" id="skills">
-
       <div className="skills-heading">
         <p className="skills-label">MY TOOLKIT</p>
+
         <h2>
           Technologies I use to
           <br />
@@ -50,27 +50,31 @@ function Skills() {
             <h3>{group.category}</h3>
 
             <div className="skill-technologies">
-              {group.technologies.map((technology) => (
-                <div className="skill-item" key={technology}>
-                  <div className="skill-shine"></div>
+              {group.technologies.map((technology) => {
+                const logo = logoMap[technology];
 
-                  <div className="skill-item-content">
-                    {logoMap[technology] && (
-                      <img
-                        src={logoMap[technology]}
-                        alt={`${technology} logo`}
-                      />
-                    )}
+                return (
+                  <div
+                    className={`skill-item${logo ? ' skill-item--logo' : ''}`}
+                    key={technology}
+                    title={technology}
+                  >
+                    <div className="skill-shine" aria-hidden="true"></div>
 
-                    <span>{technology}</span>
+                    <div className="skill-item-content">
+                      {logo ? (
+                        <img src={logo} alt={`${technology} logo`} />
+                      ) : (
+                        <span>{technology}</span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
         ))}
       </div>
-
     </section>
   );
 }

@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+
+import { useState, useLayoutEffect } from 'react';
 
 import Navbar from './components/Navbar';
 import Hero from './sections/hero';
@@ -17,7 +18,7 @@ function App() {
     return localStorage.getItem('portfolio-theme') || 'light';
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     localStorage.setItem('portfolio-theme', theme);
   }, [theme]);

@@ -1,14 +1,41 @@
 
-/* Global reset */
+/* =========================
+   GLOBAL RESET
+========================= */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* =========================
+   SCROLL BEHAVIOUR
+========================= */
+
+/* Instant scrolling on laptops and desktops */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
+  scroll-padding-top: 90px;
 }
+
+/* Smooth scrolling only on mobile */
+@media (max-width: 767px) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* =========================
+   BODY
+========================= */
 
 body {
   background-color: var(--background);
@@ -18,7 +45,9 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Design variables */
+/* =========================
+   DESIGN VARIABLES
+========================= */
 
 :root {
   color-scheme: light;
@@ -46,37 +75,106 @@ body {
   --card: #252525;
 }
 
-/* Links */
+/* =========================
+   LINKS
+========================= */
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* Buttons */
+/* =========================
+   BUTTONS
+========================= */
+
 button {
   font: inherit;
   cursor: pointer;
 }
 
-/* Images */
+/* =========================
+   IMAGES
+========================= */
+
 img {
   display: block;
   max-width: 100%;
 }
 
-/* Text selection */
+/* =========================
+   TEXT SELECTION
+========================= */
+
 ::selection {
   background: #c76b3b;
   color: white;
 }
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+
+/* =========================
+   TRIANGLE THEME REVEAL
+   (inspired by Magic UI's Animated Theme Toggler, recreated in plain CSS)
+========================= */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* Respect visitors who prefer reduced motion */
+html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration, 550ms);
+}
+
+html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+  animation:
+    triangle-theme-reveal
+    var(--magicui-theme-toggle-vt-duration, 550ms)
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+@keyframes triangle-theme-reveal {
+  from {
+    clip-path: polygon(
+      var(--triangle-x) var(--triangle-y),
+      var(--triangle-x) var(--triangle-y),
+      var(--triangle-x) var(--triangle-y)
+    );
+  }
+
+  to {
+    clip-path: polygon(
+      var(--triangle-x) calc(var(--triangle-y) - 200vmax),
+      calc(var(--triangle-x) - 200vmax) calc(var(--triangle-y) + 200vmax),
+      calc(var(--triangle-x) + 200vmax) calc(var(--triangle-y) + 200vmax)
+    );
+  }
+}
+
+/* Turn off color fades during the reveal, so the new theme
+   appears with its real colors inside the triangle */
+html[data-magicui-theme-vt="active"] *,
+html[data-magicui-theme-vt="active"] *::before,
+html[data-magicui-theme-vt="active"] *::after {
+  transition: none !important;
+}
+
+/* ...but keep the toggle's own slide animation */
+html[data-magicui-theme-vt="active"] .theme-toggle-thumb {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html[data-magicui-theme-vt="active"] .theme-toggle-icon {
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease !important;
+}
+
+/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

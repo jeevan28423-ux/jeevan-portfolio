@@ -1,7 +1,42 @@
-
 import { motion } from 'motion/react';
 import Button from '../components/Button';
 import '../styles/contact.css';
+
+
+import emailLogo from '../assets/skills/email.png';
+import githubLogo from '../assets/skills/github.png';
+import linkedinLogo from '../assets/skills/linkedin.png';
+import instagramLogo from '../assets/skills/instagram.png';
+
+
+const INSTAGRAM_URL = 'https://www.instagram.com/jeevan_a2/';
+
+const CONTACT_LINKS = [
+  {
+    label: 'jeevan28423@gmail.com',
+    href: 'mailto:jeevan28423@gmail.com',
+    logo: emailLogo,
+    external: false,
+  },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/jeevan28423-ux',
+    logo: githubLogo,
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/jeevan-a-06899a333',
+    logo: linkedinLogo,
+    external: true,
+  },
+  {
+    label: 'Instagram',
+    href: INSTAGRAM_URL,
+    logo: instagramLogo,
+    external: true,
+  },
+];
 
 function Contact() {
   const handleSubmit = (e) => {
@@ -24,7 +59,6 @@ function Contact() {
 
   return (
     <section className="contact" id="contact">
-
       <motion.div
         className="contact-heading"
         initial={{ opacity: 0, y: 25 }}
@@ -42,7 +76,6 @@ function Contact() {
       </motion.div>
 
       <div className="contact-layout">
-
         <motion.div
           className="contact-info"
           initial={{ opacity: 0, x: -25 }}
@@ -59,39 +92,32 @@ function Contact() {
           </p>
 
           <div className="contact-details">
+            {CONTACT_LINKS.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                {...(item.external && {
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                })}
+              >
+                <span className="contact-icon">
+                  <img src={item.logo} alt="" />
+                </span>
 
-            <a href="mailto:jeevan28423@gmail.com">
-              <span className="contact-icon">✉</span>
-              jeevan28423@gmail.com
-            </a>
+                {item.label}
 
-            <a
-              href="https://github.com/jeevan28423-ux"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="contact-icon">⌘</span>
-              GitHub
-              <span>↗</span>
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/jeevan-a-06899a333"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="contact-icon">in</span>
-              LinkedIn
-              <span>↗</span>
-            </a>
-
+                {item.external && (
+                  <span className="contact-arrow">↗</span>
+                )}
+              </a>
+            ))}
           </div>
 
           <div className="contact-availability">
             <span className="availability-dot"></span>
             Open to opportunities and collaborations
           </div>
-
         </motion.div>
 
         <motion.form
@@ -102,7 +128,6 @@ function Contact() {
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-
           <div className="form-group">
             <label htmlFor="contact-name">Your name</label>
 
@@ -156,9 +181,7 @@ function Contact() {
             type="submit"
             className="contact-submit"
           />
-
         </motion.form>
-
       </div>
     </section>
   );

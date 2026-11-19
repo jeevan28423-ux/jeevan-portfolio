@@ -10,34 +10,43 @@
   pointer-events: none;
 }
 
+/* Soft glow made with a gradient instead of filter: blur()
+   (gradients are much cheaper for the GPU) */
 .ambient-glow {
   position: absolute;
-  width: 480px;
-  height: 480px;
+  width: 800px;
+  height: 800px;
   border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.10;
+  opacity: 0.15;
   will-change: transform;
+
+  background: radial-gradient(
+    circle closest-side,
+    var(--glow) 0%,
+    color-mix(in srgb, var(--glow) 55%, transparent) 35%,
+    color-mix(in srgb, var(--glow) 18%, transparent) 65%,
+    transparent 100%
+  );
 }
 
 .ambient-glow-one {
-  top: -180px;
-  left: -150px;
-  background: #c76b3b;
+  --glow: #c76b3b;
+  top: -340px;
+  left: -310px;
   animation: ambient-float-one 22s ease-in-out infinite alternate;
 }
 
 .ambient-glow-two {
-  top: 35%;
-  right: -200px;
-  background: #9274db;
+  --glow: #9274db;
+  top: calc(35% - 160px);
+  right: -360px;
   animation: ambient-float-two 26s ease-in-out infinite alternate;
 }
 
 .ambient-glow-three {
-  bottom: -200px;
-  left: 30%;
-  background: #d98255;
+  --glow: #d98255;
+  bottom: -360px;
+  left: calc(30% - 160px);
   animation: ambient-float-three 30s ease-in-out infinite alternate;
 }
 

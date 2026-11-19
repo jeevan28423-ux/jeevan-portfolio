@@ -172,3 +172,33 @@
   color: #ffffff;
   border-color: var(--accent);
 }
+/* =========================
+   HEADING WORD REVEAL
+========================= */
+
+.hero-word-group,
+.hero-word-mask,
+.hero-word {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.hero-word-group {
+  display: inline;
+}
+
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+
+  /* Extra room so letters like g, p, y are not cut off */
+  padding: 0 0.06em 0.14em 0;
+  margin: 0 -0.06em -0.14em 0;
+}
+
+.hero-word {
+  display: inline-block;
+  will-change: transform;
+}
