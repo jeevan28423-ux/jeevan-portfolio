@@ -47,7 +47,7 @@ function Button({ text = "Let's Talk", onClick, href, type = 'button', className
             key={index}
             style={{ '--letter-delay': `${index * 0.05}s` }}
             className={`${letterClass} ${
-              index % 2 === 1 ? 'translate-y-[15px]' : '-translate-y-[15px]'
+              index % 2 === 0 ? '-translate-y-3.75' : 'translate-y-3.75'
             }`}
           >
             {letter === ' ' ? '\u00A0' : letter}
