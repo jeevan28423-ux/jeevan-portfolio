@@ -2,6 +2,9 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Mouse is over the button, and the button is not disabled */
+@custom-variant btn-hover (.group:hover:not(:disabled) &);
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
