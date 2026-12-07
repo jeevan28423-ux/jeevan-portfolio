@@ -14,3 +14,41 @@
   --color-surface: var(--surface);
   --color-card: var(--card);
 }
+@layer base {
+  #root {
+    isolation: isolate;
+  }
+}
+
+@theme {
+  --animate-ambient-one: ambient-one 22s ease-in-out infinite alternate;
+  --animate-ambient-two: ambient-two 26s ease-in-out infinite alternate;
+  --animate-ambient-three: ambient-three 30s ease-in-out infinite alternate;
+
+  @keyframes ambient-one {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(100px, 120px);
+    }
+  }
+
+  @keyframes ambient-two {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(-120px, 100px);
+    }
+  }
+
+  @keyframes ambient-three {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(100px, -100px);
+    }
+  }
+}
