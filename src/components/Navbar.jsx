@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import ThemeToggle from './ThemeToggle';
 import Button from './Button';
@@ -10,13 +10,17 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-/* Glass look at the top of the page */
+const HIDE_DELAY = 1000;
+
 const GLASS_TOP =
   'min-h-[58px] border-border bg-[color-mix(in_srgb,var(--card)_82%,transparent)] shadow-[0_12px_35px_rgba(0,0,0,0.09)] [backdrop-filter:blur(18px)] [-webkit-backdrop-filter:blur(18px)] max-[767px]:min-h-[52px]';
 
-/* More transparent glass after scrolling */
-const GLASS_SCROLLED =
-  'min-h-[54px] border-[color:color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--card)_52%,transparent)] shadow-[0_8px_28px_rgba(0,0,0,0.07)] [backdrop-filter:blur(22px)_saturate(160%)] [-webkit-backdrop-filter:blur(22px)_saturate(160%)] max-[767px]:min-h-[50px]';
+const SOLID_SCROLLED =
+  'min-h-[54px] border-border bg-card shadow-[0_8px_28px_rgba(0,0,0,0.12)] max-[767px]:min-h-[50px]';
+
+const HEADER_SHOWN = 'visible opacity-100 [transform:translateY(0)]';
+const HEADER_HIDDEN =
+  'invisible opacity-0 [transform:translateY(-150%)] motion-reduce:[transform:none]';
 
 const LINK_BASE =
   'relative rounded-[30px] px-[13px] py-[9px] text-[0.88rem] font-semibold transition-[color,background-color,transform] duration-[250ms] active:[transform:scale(0.96)] max-[767px]:rounded-[13px] max-[767px]:px-4 max-[767px]:py-[13px] max-[767px]:text-[0.95rem] motion-reduce:transition-none';
@@ -37,13 +41,23 @@ function Navbar({ theme, setTheme }) {
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [awake, setAwake] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
 
   const navbarRef = useRef(null);
+  const hideTimer = useRef(null);
 
-  /* Make the glass more transparent after the user scrolls a little */
+  const wake = useCallback(() => {
+    setAwake(true);
+    clearTimeout(hideTimer.current);
+    hideTimer.current = setTimeout(() => setAwake(false), HIDE_DELAY);
+  }, []);
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+      wake();
     };
 
     handleScroll();
@@ -52,10 +66,16 @@ function Navbar({ theme, setTheme }) {
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      clearTimeout(hideTimer.current);
     };
-  }, []);
+  }, [wake]);
 
-  /* Highlight the link of the section currently on screen */
+  useEffect(() => {
+    if (!menuOpen && !hovered && !focused) {
+      wake();
+    }
+  }, [menuOpen, hovered, focused, wake]);
+
   useEffect(() => {
     const sections = NAV_ITEMS
       .map((item) => document.getElementById(item.href.substring(1)))
@@ -82,7 +102,6 @@ function Navbar({ theme, setTheme }) {
     return () => observer.disconnect();
   }, []);
 
-  /* Close the mobile menu on outside tap or Escape key */
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -112,12 +131,28 @@ function Navbar({ theme, setTheme }) {
     setMenuOpen(false);
   };
 
+  const hidden = scrolled && !awake && !hovered && !focused && !menuOpen;
+
   return (
-    <header className="pointer-events-none fixed top-3 left-0 z-[1000] w-full px-6 max-[767px]:top-[9px] max-[767px]:px-3 max-[380px]:px-[10px]">
+    <header
+      className={`pointer-events-none fixed top-3 left-0 z-[1000] w-full px-6 transition-[transform,opacity,visibility] duration-300 ease-out max-[767px]:top-[9px] max-[767px]:px-3 max-[380px]:px-[10px] ${
+        hidden ? HEADER_HIDDEN : HEADER_SHOWN
+      }`}
+    >
       <div
         ref={navbarRef}
+        onPointerEnter={(event) => {
+          if (event.pointerType === 'mouse') setHovered(true);
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === 'mouse') setHovered(false);
+        }}
+        onFocus={(event) => {
+          if (event.target.matches(':focus-visible')) setFocused(true);
+        }}
+        onBlur={() => setFocused(false)}
         className={`pointer-events-auto relative mx-auto flex w-[min(100%,1100px)] items-center justify-between gap-5 rounded-full border py-[6px] pr-[14px] pl-[22px] transition-[background-color,border-color,box-shadow,min-height] duration-[350ms] max-[767px]:gap-2 max-[767px]:pr-[10px] max-[767px]:pl-[17px] max-[380px]:pl-[15px] motion-reduce:transition-none ${
-          scrolled ? GLASS_SCROLLED : GLASS_TOP
+          scrolled ? SOLID_SCROLLED : GLASS_TOP
         }`}
       >
         <a
