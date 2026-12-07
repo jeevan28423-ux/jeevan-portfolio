@@ -1,6 +1,6 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-
-const EMAIL = 'jeevan28423@gmail.com';
+import animeQuotes from '../data/animeQuotes';
 
 const NAVIGATE_LINKS = [
   { label: 'Home', href: '#home' },
@@ -14,8 +14,13 @@ const labelClass = 'mb-[22px] text-xs font-semibold tracking-[2px] text-accent';
 const focusClass =
   'focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-[3px]';
 
+function getRandomQuote() {
+  return animeQuotes[Math.floor(Math.random() * animeQuotes.length)];
+}
+
 function Footer() {
   const reduceMotion = useReducedMotion();
+  const [quote] = useState(getRandomQuote);
 
   return (
     <footer className="relative overflow-hidden border-t border-border bg-surface px-[8%] pt-[90px] text-foreground max-[900px]:pt-[75px] max-[600px]:px-[7%] max-[600px]:pt-[65px]">
@@ -26,28 +31,20 @@ function Footer() {
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div>
-          <p className={labelClass}>GET IN TOUCH</p>
+        <figure>
+          <p className={labelClass}>ANIME THOUGHT</p>
 
-          <h2 className="mb-[30px] text-[length:clamp(34px,4.4vw,54px)] font-bold leading-[1.12] tracking-[-2px] text-foreground max-[600px]:tracking-[-1.5px]">
-            Have a project
-            <br />
-            <span className="text-muted">in mind?</span>
-          </h2>
+          <blockquote>
+            <p className="max-w-[640px] text-[length:clamp(22px,2.6vw,32px)] font-bold leading-[1.3] tracking-[-0.8px] text-foreground max-[600px]:tracking-[-0.5px]">
+              &ldquo;{quote.text}&rdquo;
+            </p>
+          </blockquote>
 
-          <a
-            href={`mailto:${EMAIL}`}
-            className={`group inline-flex max-w-full items-center gap-[10px] rounded-full border border-border bg-card px-5 py-[13px] text-sm font-semibold text-foreground [overflow-wrap:anywhere] [-webkit-tap-highlight-color:transparent] transition-[color_0.25s_ease,border-color_0.25s_ease,transform_0.2s_ease] hover:border-accent hover:text-accent active:scale-[0.97] motion-reduce:transition-none ${focusClass}`}
-          >
-            {EMAIL}
-            <span
-              aria-hidden="true"
-              className="text-accent transition-transform duration-[250ms] ease-out group-hover:translate-x-[2px] group-hover:-translate-y-[2px] motion-reduce:transition-none"
-            >
-              ↗
-            </span>
-          </a>
-        </div>
+          <figcaption className="mt-6 text-sm">
+            <span className="font-semibold text-accent">{quote.character}</span>
+            <span className="text-muted"> &middot; {quote.anime}</span>
+          </figcaption>
+        </figure>
 
         <nav aria-label="Footer navigation">
           <p className={labelClass}>NAVIGATE</p>
@@ -57,7 +54,7 @@ function Footer() {
               <li key={link.label}>
                 <a
                   href={link.href}
-                  className={`inline-flex items-center py-[6px] text-[15px] font-medium text-muted [-webkit-tap-highlight-color:transparent] transition-[color,transform] duration-[250ms] ease-out hover:translate-x-1 hover:text-foreground active:text-accent motion-reduce:transition-none ${focusClass}`}
+                  className={`inline-flex items-center py-[6px] text-[15px] font-medium text-muted [-webkit-tap-highlight-color:transparent] transition-[color,transform] duration-[250ms] ease-out hover:translate-x-1 hover:text-foreground active:translate-x-1 active:text-foreground motion-reduce:transition-none ${focusClass}`}
                 >
                   {link.label}
                 </a>
