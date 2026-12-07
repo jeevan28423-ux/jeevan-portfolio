@@ -9,18 +9,24 @@ import SwapTextCard from '../components/SwapTextCard';
 import Button from '../components/Button';
 import heroImage from '../assets/hero.png';
 
-import '../styles/hero.css';
+/* Word-reveal wrappers are <b> tags. Tailwind makes <b> bold,
+   so each one copies font, color and spacing from the heading. */
+const INHERIT = '[font:inherit] [color:inherit] [letter-spacing:inherit]';
 
-/* Turns a sentence into separate animated words.
-   Wrappers are <b> (not <span>) so they never pick up
-   any ".hero h1 span" colour rule from hero.css. */
+/* Turns a sentence into separate animated words. */
 function Words({ text, variants }) {
   const words = text.split(' ');
 
   return words.map((word, index) => (
-    <b key={`${word}-${index}`} className="hero-word-group">
-      <b className="hero-word-mask">
-        <motion.b className="hero-word" variants={variants}>
+    <b key={`${word}-${index}`} className={`inline ${INHERIT}`}>
+      {/* Extra bottom room so letters like g, p, y are not cut off */}
+      <b
+        className={`mr-[-0.06em] mb-[-0.14em] inline-block overflow-hidden pr-[0.06em] pb-[0.14em] align-top ${INHERIT}`}
+      >
+        <motion.b
+          className={`inline-block will-change-transform ${INHERIT}`}
+          variants={variants}
+        >
           {word}
         </motion.b>
       </b>
@@ -100,18 +106,21 @@ function Hero() {
       };
 
   return (
-    <section className="hero" id="home">
+    <section
+      id="home"
+      className="grid min-h-[650px] grid-cols-[1.1fr_0.9fr] items-center gap-[60px] px-[8%] py-[90px] max-[768px]:min-h-0 max-[768px]:grid-cols-1 max-[768px]:gap-[45px] max-[768px]:px-[7%] max-[768px]:py-[65px]"
+    >
       <motion.div
-        className="hero-content"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6 }}
       >
-        <p className="hero-label">
+        <p className="mb-[25px] text-xs font-semibold tracking-[2px] text-accent">
           BCA STUDENT · ASPIRING DEVELOPER
         </p>
 
         <motion.h1
+          className="text-[length:clamp(42px,5vw,68px)] leading-[1.08] font-bold tracking-[-3px] max-[768px]:text-[length:clamp(38px,9vw,48px)] max-[768px]:tracking-[-2px]"
           variants={headingVariants}
           initial="hidden"
           animate="show"
@@ -119,39 +128,43 @@ function Hero() {
           <Words text="Building ideas" variants={wordVariants} />
           <br />
           <Words text="into" variants={wordVariants} />{' '}
-          <span>
+          <span className="text-accent">
             <Words text="digital experiences." variants={wordVariants} />
           </span>
         </motion.h1>
 
-        <p className="hero-description">
+        <p className="mt-[25px] max-w-[430px] text-[16px] leading-[1.8] text-muted">
           I'm Jeevan, a computer applications student
           exploring web development and building
           projects one step at a time.
         </p>
 
-        <div className="hero-swap-card">
+        <div className="mt-[28px] max-w-[420px] max-[768px]:max-w-full">
           <SwapTextCard
+            compact
             initialText="Curious by nature."
             finalText="Exploring technologies, experimenting with code and turning ideas into useful digital experiences."
           />
         </div>
 
-        <div className="hero-buttons">
+        <div className="mt-8 flex items-center gap-[15px] max-[480px]:flex-wrap">
           <Button
             text="Explore My Work"
             href="#projects"
-            className="hero-primary"
+            className="hover:border-accent hover:bg-accent"
           />
 
-          <a href="#contact" className="hero-secondary">
+          <a
+            href="#contact"
+            className="rounded-[30px] border border-border px-[22px] py-[14px] text-[13px] transition-colors duration-[250ms] hover:border-foreground active:border-foreground motion-reduce:transition-none"
+          >
             Get in touch
           </a>
         </div>
       </motion.div>
 
       <motion.div
-        className="hero-image"
+        className="relative isolate w-full max-w-[440px] justify-self-end overflow-visible max-[768px]:max-w-[420px] max-[768px]:justify-self-center"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         initial={{ opacity: 0, y: 20 }}
@@ -159,11 +172,12 @@ function Hero() {
         transition={{ duration: 1.2, delay: 0.2 }}
       >
         <motion.div
-          className="hero-image-frame"
+          className="pointer-events-none absolute inset-0 z-[-1] border border-accent"
           style={{ x: frameX, y: frameY }}
         />
 
         <motion.img
+          className="relative z-[1] h-[520px] w-full rounded-[3px] object-cover object-[center_35%] max-[768px]:h-[450px] max-[480px]:h-[390px]"
           src={heroImage}
           alt="Jeevan"
           style={{ x: imageX, y: imageY }}

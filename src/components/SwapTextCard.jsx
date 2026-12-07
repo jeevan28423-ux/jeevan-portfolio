@@ -5,7 +5,7 @@ const TEXT_BASE =
 
 const LABEL = 'text-[11px] font-semibold tracking-[1.5px] text-[#8b8178]';
 
-function SwapTextCard({ initialText, finalText }) {
+function SwapTextCard({ initialText, finalText, compact = false }) {
   const [flipped, setFlipped] = useState(false);
 
   const toggle = () => setFlipped((previous) => !previous);
@@ -27,9 +27,16 @@ function SwapTextCard({ initialText, finalText }) {
     }
   };
 
+  const sizeClass = compact
+    ? 'min-h-[145px] p-5'
+    : 'min-h-[256px] p-7 max-[768px]:min-h-[200px] max-[768px]:p-6';
+
+  const initialSize = compact ? 'text-[19px]' : 'text-[22px]';
+  const finalSize = compact ? 'text-[13px]' : 'text-sm';
+
   return (
     <div
-      className="swap-card group flex min-h-[256px] w-full max-w-[500px] cursor-pointer flex-col justify-between rounded-[4px] border border-border bg-[#ebe9e3] p-7 text-[#29231f] [-webkit-tap-highlight-color:transparent] transition-transform duration-150 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[768px]:min-h-[200px] max-[768px]:p-6 motion-reduce:transition-none"
+      className={`group flex w-full max-w-[500px] cursor-pointer flex-col justify-between rounded-[4px] border border-border bg-[#ebe9e3] text-[#29231f] [-webkit-tap-highlight-color:transparent] transition-transform duration-150 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-[3px] motion-reduce:transition-none ${sizeClass}`}
       role="button"
       tabIndex={0}
       aria-pressed={flipped}
@@ -40,7 +47,7 @@ function SwapTextCard({ initialText, finalText }) {
 
       <div className="grid min-h-[85px]">
         <p
-          className={`swap-card-initial ${TEXT_BASE} text-[22px] font-semibold text-[#29231f] group-hover:-translate-y-2.5 group-hover:opacity-0 ${
+          className={`${TEXT_BASE} ${initialSize} font-semibold text-[#29231f] group-hover:-translate-y-2.5 group-hover:opacity-0 ${
             flipped ? '-translate-y-2.5 opacity-0' : 'translate-y-0 opacity-100'
           }`}
         >
@@ -48,7 +55,7 @@ function SwapTextCard({ initialText, finalText }) {
         </p>
 
         <p
-          className={`swap-card-final ${TEXT_BASE} pointer-events-none max-w-[85%] text-sm leading-[1.7] text-[#29231f] group-hover:translate-y-0 group-hover:opacity-100 ${
+          className={`${TEXT_BASE} ${finalSize} pointer-events-none max-w-[85%] leading-[1.7] text-[#29231f] group-hover:translate-y-0 group-hover:opacity-100 ${
             flipped ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
           }`}
         >
