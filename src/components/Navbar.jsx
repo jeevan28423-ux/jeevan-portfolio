@@ -22,7 +22,8 @@ const LINK_BASE =
   'relative rounded-[30px] px-[13px] py-[9px] text-[0.88rem] font-semibold transition-[color,background-color,transform] duration-[250ms] active:[transform:scale(0.96)] max-[767px]:rounded-[13px] max-[767px]:px-4 max-[767px]:py-[13px] max-[767px]:text-[0.95rem] motion-reduce:transition-none';
 
 const LINK_ACTIVE = 'bg-surface text-accent';
-const LINK_IDLE = 'text-muted hover:bg-surface hover:text-foreground';
+const LINK_IDLE =
+  'text-muted hover:bg-surface hover:text-foreground active:bg-surface active:text-foreground';
 
 const MENU_OPEN =
   'max-[767px]:visible max-[767px]:pointer-events-auto max-[767px]:opacity-100 max-[767px]:[transform:translateY(0)]';
