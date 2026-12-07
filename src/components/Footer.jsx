@@ -32,17 +32,14 @@ function Footer() {
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
         <figure>
-          <p className={labelClass}>ANIME THOUGHT</p>
-
           <blockquote>
             <p className="max-w-[640px] text-[length:clamp(22px,2.6vw,32px)] font-bold leading-[1.3] tracking-[-0.8px] text-foreground max-[600px]:tracking-[-0.5px]">
               &ldquo;{quote.text}&rdquo;
             </p>
           </blockquote>
 
-          <figcaption className="mt-6 text-sm">
-            <span className="font-semibold text-accent">{quote.character}</span>
-            <span className="text-muted"> &middot; {quote.anime}</span>
+          <figcaption className="mt-6 text-base font-semibold uppercase tracking-[1.5px] text-accent max-[600px]:text-[15px]">
+            &mdash; {quote.character}
           </figcaption>
         </figure>
 
