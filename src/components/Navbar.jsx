@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import ThemeToggle from './ThemeToggle';
 import Button from './Button';
@@ -9,8 +9,6 @@ const NAV_ITEMS = [
   { label: 'Work', href: '#projects' },
   { label: 'Contact', href: '#contact' },
 ];
-
-const HIDE_DELAY = 1000;
 
 const GLASS_TOP =
   'min-h-[58px] border-border bg-[color-mix(in_srgb,var(--card)_82%,transparent)] shadow-[0_12px_35px_rgba(0,0,0,0.09)] [backdrop-filter:blur(18px)] [-webkit-backdrop-filter:blur(18px)] max-[767px]:min-h-[52px]';
@@ -41,23 +39,32 @@ function Navbar({ theme, setTheme }) {
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [awake, setAwake] = useState(true);
-  const [hovered, setHovered] = useState(false);
+  const [scrollingDown, setScrollingDown] = useState(false);
   const [focused, setFocused] = useState(false);
 
   const navbarRef = useRef(null);
-  const hideTimer = useRef(null);
-
-  const wake = useCallback(() => {
-    setAwake(true);
-    clearTimeout(hideTimer.current);
-    hideTimer.current = setTimeout(() => setAwake(false), HIDE_DELAY);
-  }, []);
+  const lastY = useRef(0);
 
   useEffect(() => {
+    lastY.current = Math.max(window.scrollY, 0);
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-      wake();
+      const y = Math.max(window.scrollY, 0);
+
+      setScrolled(y > 40);
+
+      if (y < 80) {
+        setScrollingDown(false);
+        lastY.current = y;
+        return;
+      }
+
+      const diff = y - lastY.current;
+
+      if (Math.abs(diff) < 6) return;
+
+      setScrollingDown(diff > 0);
+      lastY.current = y;
     };
 
     handleScroll();
@@ -66,15 +73,8 @@ function Navbar({ theme, setTheme }) {
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      clearTimeout(hideTimer.current);
     };
-  }, [wake]);
-
-  useEffect(() => {
-    if (!menuOpen && !hovered && !focused) {
-      wake();
-    }
-  }, [menuOpen, hovered, focused, wake]);
+  }, []);
 
   useEffect(() => {
     const sections = NAV_ITEMS
@@ -131,22 +131,16 @@ function Navbar({ theme, setTheme }) {
     setMenuOpen(false);
   };
 
-  const hidden = scrolled && !awake && !hovered && !focused && !menuOpen;
+  const hidden = scrollingDown && !menuOpen && !focused;
 
   return (
     <header
-      className={`pointer-events-none fixed top-3 left-0 z-[1000] w-full px-6 transition-[transform,opacity,visibility] duration-300 ease-out max-[767px]:top-[9px] max-[767px]:px-3 max-[380px]:px-[10px] ${
+      className={`pointer-events-none fixed top-3 left-0 z-[1000] w-full px-6 transition-[transform,opacity,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:top-[9px] max-[767px]:px-3 max-[380px]:px-[10px] motion-reduce:duration-200 ${
         hidden ? HEADER_HIDDEN : HEADER_SHOWN
       }`}
     >
       <div
         ref={navbarRef}
-        onPointerEnter={(event) => {
-          if (event.pointerType === 'mouse') setHovered(true);
-        }}
-        onPointerLeave={(event) => {
-          if (event.pointerType === 'mouse') setHovered(false);
-        }}
         onFocus={(event) => {
           if (event.target.matches(':focus-visible')) setFocused(true);
         }}
