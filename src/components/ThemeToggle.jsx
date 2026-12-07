@@ -1,8 +1,6 @@
 import { useRef } from 'react';
 import { flushSync } from 'react-dom';
 
-import '../styles/theme-toggle.css';
-
 const REVEAL_DURATION = '550ms';
 
 function ThemeToggle({ theme, onThemeChange }) {
@@ -72,17 +70,32 @@ function ThemeToggle({ theme, onThemeChange }) {
     }
   };
 
+  const iconBase =
+    'theme-toggle-icon relative z-[2] flex size-7 items-center justify-center transition-[color,transform,opacity] duration-[400ms] ease-in-out max-[767px]:size-[26px] motion-reduce:transition-none [&_svg]:size-[17px]';
+
+  const sunState = isDark
+    ? 'text-muted opacity-55 [transform:rotate(30deg)_scale(0.85)]'
+    : 'text-accent opacity-100 [transform:rotate(0deg)_scale(1)]';
+
+  const moonState = isDark
+    ? 'text-accent opacity-100 [transform:rotate(0deg)_scale(1)]'
+    : 'text-muted opacity-55 [transform:rotate(-30deg)_scale(0.85)]';
+
+  const thumbState = isDark
+    ? '[transform:translateX(26px)] max-[767px]:[transform:translateX(24px)]'
+    : '[transform:translateX(0)]';
+
   return (
     <button
       ref={buttonRef}
-      className={`theme-toggle ${isDark ? 'dark' : 'light'}`}
+      className="flex h-9 w-[62px] cursor-pointer items-center justify-center rounded-full border border-border bg-surface p-[3px] text-foreground [-webkit-tap-highlight-color:transparent] transition-[background-color,border-color,transform] duration-300 hover:[transform:translateY(-1px)] active:[transform:scale(0.94)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[767px]:h-[34px] max-[767px]:w-[58px] motion-reduce:transition-none"
       type="button"
       onClick={handleToggle}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
       title="Toggle theme"
     >
-      <span className="theme-toggle-track">
-        <span className="theme-toggle-icon sun-icon">
+      <span className="relative flex h-full w-full items-center justify-between rounded-[inherit]">
+        <span className={`${iconBase} ${sunState}`}>
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -97,7 +110,7 @@ function ThemeToggle({ theme, onThemeChange }) {
           </svg>
         </span>
 
-        <span className="theme-toggle-icon moon-icon">
+        <span className={`${iconBase} ${moonState}`}>
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -111,7 +124,9 @@ function ThemeToggle({ theme, onThemeChange }) {
           </svg>
         </span>
 
-        <span className="theme-toggle-thumb" />
+        <span
+          className={`theme-toggle-thumb absolute top-0 left-0 z-[1] size-7 rounded-full bg-card shadow-[0_2px_7px_rgba(0,0,0,0.12)] transition-[transform,background-color] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:size-[26px] motion-reduce:transition-none ${thumbState}`}
+        />
       </span>
     </button>
   );
