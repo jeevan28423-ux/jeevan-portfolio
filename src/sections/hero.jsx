@@ -9,17 +9,13 @@ import SwapTextCard from '../components/SwapTextCard';
 import Button from '../components/Button';
 import heroImage from '../assets/hero.png';
 
-/* Word-reveal wrappers are <b> tags. Tailwind makes <b> bold,
-   so each one copies font, color and spacing from the heading. */
 const INHERIT = '[font:inherit] [color:inherit] [letter-spacing:inherit]';
 
-/* Turns a sentence into separate animated words. */
 function Words({ text, variants }) {
   const words = text.split(' ');
 
   return words.map((word, index) => (
     <b key={`${word}-${index}`} className={`inline ${INHERIT}`}>
-      {/* Extra bottom room so letters like g, p, y are not cut off */}
       <b
         className={`mr-[-0.06em] mb-[-0.14em] inline-block overflow-hidden pr-[0.06em] pb-[0.14em] align-top ${INHERIT}`}
       >
@@ -78,7 +74,6 @@ function Hero() {
     imageY.set(0);
   };
 
-  /* Heading animation: words appear one after another */
   const headingVariants = {
     hidden: {},
     show: {
@@ -108,7 +103,7 @@ function Hero() {
   return (
     <section
       id="home"
-      className="grid min-h-[650px] grid-cols-[1.1fr_0.9fr] items-center gap-[60px] px-[8%] py-[90px] max-[768px]:min-h-0 max-[768px]:grid-cols-1 max-[768px]:gap-[45px] max-[768px]:px-[7%] max-[768px]:py-[65px]"
+      className="grid min-h-[650px] grid-cols-[1.1fr_0.9fr] items-center gap-[60px] px-[8%] py-[90px] max-[768px]:min-h-0 max-[768px]:grid-cols-1 max-[768px]:gap-[45px] max-[768px]:px-[7%] max-[768px]:pt-[130px] max-[768px]:pb-[65px]"
     >
       <motion.div
         initial={{ opacity: 0 }}
