@@ -26,27 +26,27 @@ body {
 :root {
   color-scheme: light;
 
-  --background: #f6f3ee;
-  --foreground: #1a1816;
-  --muted: #6f6a63;
-  --accent: #a8532a;
-  --border: #e0dacf;
+  --background: #f6f4f0;
+  --foreground: #1b1a18;
+  --muted: #716d66;
+  --accent: #86684a;
+  --border: #e1ddd5;
 
-  --surface: #ece7de;
-  --card: #fffdf9;
+  --surface: #ece9e3;
+  --card: #fdfcfa;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #141311;
-  --foreground: #f1ede6;
-  --muted: #a39d93;
-  --accent: #d98255;
-  --border: #2f2c27;
+  --background: #131211;
+  --foreground: #efece6;
+  --muted: #a09b92;
+  --accent: #c4a484;
+  --border: #2c2a27;
 
-  --surface: #1d1b18;
-  --card: #22201d;
+  --surface: #1c1b19;
+  --card: #211f1d;
 }
 
 button {

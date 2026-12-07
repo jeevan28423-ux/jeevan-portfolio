@@ -34,7 +34,7 @@ function AmbientBackground() {
       />
 
       <Glow
-        className="top-[calc(35%_-_160px)] right-[-360px] [--glow:#c9a27a]"
+        className="top-[calc(35%_-_160px)] right-[-360px] [--glow:var(--muted)]"
         move={{ x: -120, y: 100 }}
         duration={26}
         reduceMotion={reduceMotion}
