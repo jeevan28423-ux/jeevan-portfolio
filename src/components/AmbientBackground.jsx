@@ -27,21 +27,21 @@ function AmbientBackground() {
       aria-hidden="true"
     >
       <Glow
-        className="top-[-340px] left-[-310px] [--glow:#c76b3b]"
+        className="top-[-340px] left-[-310px] [--glow:var(--accent)]"
         move={{ x: 100, y: 120 }}
         duration={22}
         reduceMotion={reduceMotion}
       />
 
       <Glow
-        className="top-[calc(35%_-_160px)] right-[-360px] [--glow:#9274db]"
+        className="top-[calc(35%_-_160px)] right-[-360px] [--glow:#c9a27a]"
         move={{ x: -120, y: 100 }}
         duration={26}
         reduceMotion={reduceMotion}
       />
 
       <Glow
-        className="bottom-[-360px] left-[calc(30%_-_160px)] [--glow:#d98255]"
+        className="bottom-[-360px] left-[calc(30%_-_160px)] [--glow:var(--accent)]"
         move={{ x: 100, y: -100 }}
         duration={30}
         reduceMotion={reduceMotion}

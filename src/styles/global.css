@@ -1,30 +1,19 @@
-/* =========================
-   SCROLL BEHAVIOUR
-========================= */
-
-/* Instant scrolling on laptops and desktops */
 html {
   scroll-behavior: auto;
   scroll-padding-top: 90px;
 }
 
-/* Smooth scrolling only on mobile */
 @media (max-width: 767px) {
   html {
     scroll-behavior: smooth;
   }
 }
 
-/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
-
-/* =========================
-   BODY
-========================= */
 
 body {
   background-color: var(--background);
@@ -34,57 +23,40 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* =========================
-   DESIGN VARIABLES
-========================= */
-
 :root {
   color-scheme: light;
 
-  --background: #f5f4f0;
-  --foreground: #171717;
-  --muted: #77746f;
-  --accent: #c76b3b;
-  --border: #dedbd4;
+  --background: #f6f3ee;
+  --foreground: #1a1816;
+  --muted: #6f6a63;
+  --accent: #a8532a;
+  --border: #e0dacf;
 
-  --surface: #ebe9e3;
-  --card: #ffffff;
+  --surface: #ece7de;
+  --card: #fffdf9;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #151515;
-  --foreground: #f2f0eb;
-  --muted: #aaa59e;
+  --background: #141311;
+  --foreground: #f1ede6;
+  --muted: #a39d93;
   --accent: #d98255;
-  --border: #35332f;
+  --border: #2f2c27;
 
-  --surface: #202020;
-  --card: #252525;
+  --surface: #1d1b18;
+  --card: #22201d;
 }
-
-/* =========================
-   BUTTONS
-========================= */
 
 button {
   cursor: pointer;
 }
 
-/* =========================
-   TEXT SELECTION
-========================= */
-
 ::selection {
-  background: #c76b3b;
+  background: var(--accent);
   color: white;
 }
-
-/* =========================
-   TRIANGLE THEME REVEAL
-   (inspired by Magic UI's Animated Theme Toggler, recreated in plain CSS)
-========================= */
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -122,15 +94,12 @@ html[data-magicui-theme-vt="active"]::view-transition-new(root) {
   }
 }
 
-/* Turn off color fades during the reveal, so the new theme
-   appears with its real colors inside the triangle */
 html[data-magicui-theme-vt="active"] *,
 html[data-magicui-theme-vt="active"] *::before,
 html[data-magicui-theme-vt="active"] *::after {
   transition: none !important;
 }
 
-/* ...but keep the toggle's own slide animation */
 html[data-magicui-theme-vt="active"] .theme-toggle-thumb {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
@@ -141,7 +110,6 @@ html[data-magicui-theme-vt="active"] .theme-toggle-icon {
     opacity 0.3s ease !important;
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root) {

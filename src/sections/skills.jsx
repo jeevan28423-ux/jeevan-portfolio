@@ -27,7 +27,7 @@ const ITEM_CLASS =
   'relative isolate flex max-w-full items-center overflow-hidden rounded-xl bg-border p-px transition-transform duration-300 motion-safe:hover:-translate-y-[5px] motion-safe:active:-translate-y-[5px] motion-reduce:transition-none';
 
 const SHINE_CLASS =
-  'pointer-events-none absolute inset-[-150%] -z-10 animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_260deg,#A07CFE_290deg,#FE8FB5_320deg,#FFBE7B_345deg,transparent_360deg)] motion-reduce:animate-none';
+  'pointer-events-none absolute inset-[-150%] -z-10 animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_260deg,color-mix(in_srgb,var(--accent)_40%,transparent)_290deg,var(--accent)_330deg,#ffffff_350deg,transparent_360deg)] motion-reduce:animate-none';
 
 const CONTENT_BASE =
   'relative z-10 box-border flex min-w-0 items-center rounded-[11px] bg-card';
