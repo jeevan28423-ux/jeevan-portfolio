@@ -2,20 +2,29 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import animeQuotes from '../data/animeQuotes';
 
-const NAVIGATE_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Work', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
-];
+const imageModules = import.meta.glob('../assets/anime/*.{webp,png,jpg,jpeg,avif}', {
+  eager: true,
+  import: 'default',
+});
 
-const labelClass = 'mb-[22px] text-xs font-semibold tracking-[2px] text-accent';
-const focusClass =
-  'focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-[3px]';
+function findImage(name) {
+  const path = Object.keys(imageModules).find((filePath) => {
+    const fileName = filePath.split('/').pop().replace(/\.[^.]+$/, '').toLowerCase();
+    return fileName === name;
+  });
+  return path ? imageModules[path] : null;
+}
+
+const quotesWithImages = animeQuotes
+  .map((item) => ({ ...item, src: findImage(item.image) }))
+  .filter((item) => item.src);
+
+const quotePool = quotesWithImages.length
+  ? quotesWithImages
+  : animeQuotes.map((item) => ({ ...item, src: null }));
 
 function getRandomQuote() {
-  return animeQuotes[Math.floor(Math.random() * animeQuotes.length)];
+  return quotePool[Math.floor(Math.random() * quotePool.length)];
 }
 
 function Footer() {
@@ -25,7 +34,9 @@ function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-surface px-[8%] pt-[90px] text-foreground max-[900px]:pt-[75px] max-[600px]:px-[7%] max-[600px]:pt-[65px]">
       <motion.div
-        className="grid grid-cols-[1.6fr_0.7fr] items-start gap-[60px] max-[900px]:gap-10 max-[600px]:grid-cols-1 max-[600px]:gap-[42px]"
+        className={`grid items-center gap-[60px] max-[900px]:gap-10 max-[600px]:grid-cols-1 max-[600px]:gap-[36px] ${
+          quote.src ? 'grid-cols-[1fr_auto]' : 'grid-cols-1'
+        }`}
         initial={reduceMotion ? false : { opacity: 0, y: 24 }}
         whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -33,7 +44,7 @@ function Footer() {
       >
         <figure>
           <blockquote>
-            <p className="max-w-[640px] text-[length:clamp(22px,2.6vw,32px)] font-bold leading-[1.3] tracking-[-0.8px] text-foreground max-[600px]:tracking-[-0.5px]">
+            <p className="max-w-[640px] text-[length:clamp(22px,2.6vw,32px)] font-bold italic leading-[1.3] tracking-[-0.8px] text-foreground max-[600px]:tracking-[-0.5px]">
               &ldquo;{quote.text}&rdquo;
             </p>
           </blockquote>
@@ -43,22 +54,18 @@ function Footer() {
           </figcaption>
         </figure>
 
-        <nav aria-label="Footer navigation">
-          <p className={labelClass}>NAVIGATE</p>
-
-          <ul className="flex list-none flex-col gap-[6px] p-0 max-[600px]:grid max-[600px]:grid-cols-2 max-[600px]:gap-x-5 max-[600px]:gap-y-[6px]">
-            {NAVIGATE_LINKS.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className={`inline-flex items-center py-[6px] text-[15px] font-medium text-muted [-webkit-tap-highlight-color:transparent] transition-[color,transform] duration-[250ms] ease-out hover:translate-x-1 hover:text-foreground active:translate-x-1 active:text-foreground motion-reduce:transition-none ${focusClass}`}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {quote.src && (
+          <div className="h-[230px] w-[320px] justify-self-end overflow-hidden rounded-2xl border border-border bg-card max-[900px]:w-[280px] max-[600px]:h-[150px] max-[600px]:w-[220px] max-[600px]:justify-self-start">
+            <img
+              src={quote.src}
+              alt={quote.character}
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+              className="h-full w-full select-none object-cover object-top"
+            />
+          </div>
+        )}
       </motion.div>
 
       <div
