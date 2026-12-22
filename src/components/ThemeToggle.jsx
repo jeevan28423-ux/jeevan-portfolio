@@ -10,7 +10,6 @@ function ThemeToggle({ theme, onThemeChange }) {
   const isDark = theme === 'dark';
 
   const handleToggle = () => {
-    // Ignore taps while the reveal animation is running
     if (isAnimatingRef.current) return;
 
     const nextTheme = isDark ? 'light' : 'dark';
@@ -19,7 +18,6 @@ function ThemeToggle({ theme, onThemeChange }) {
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    // Fallback: no View Transitions support, or reduced motion
     if (
       typeof document.startViewTransition !== 'function' ||
       prefersReducedMotion
@@ -31,7 +29,6 @@ function ThemeToggle({ theme, onThemeChange }) {
     const root = document.documentElement;
     const rect = buttonRef.current?.getBoundingClientRect();
 
-    // The triangle grows from the centre of the toggle button
     const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
     const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
 
@@ -55,13 +52,11 @@ function ThemeToggle({ theme, onThemeChange }) {
 
     try {
       const transition = document.startViewTransition(() => {
-        // Make React update the theme before the "new" snapshot is taken
         flushSync(() => {
           onThemeChange(nextTheme);
         });
       });
 
-      // Avoid console errors if the browser skips the transition
       transition.ready.catch(() => {});
       transition.finished.then(cleanup, cleanup);
     } catch {
@@ -88,7 +83,7 @@ function ThemeToggle({ theme, onThemeChange }) {
   return (
     <button
       ref={buttonRef}
-      className="flex h-9 w-[62px] cursor-pointer items-center justify-center rounded-full border border-border bg-surface p-[3px] text-foreground [-webkit-tap-highlight-color:transparent] transition-[background-color,border-color,transform] duration-300 hover:[transform:translateY(-1px)] active:[transform:scale(0.94)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[767px]:h-[34px] max-[767px]:w-[58px] motion-reduce:transition-none"
+      className="flex h-9 w-[62px] cursor-pointer items-center justify-center rounded-md border border-border bg-surface p-[3px] text-foreground [-webkit-tap-highlight-color:transparent] transition-[border-color,transform] duration-300 hover:border-muted active:[transform:scale(0.94)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-[3px] max-[767px]:h-[34px] max-[767px]:w-[58px] motion-reduce:transition-none"
       type="button"
       onClick={handleToggle}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
@@ -125,7 +120,7 @@ function ThemeToggle({ theme, onThemeChange }) {
         </span>
 
         <span
-          className={`theme-toggle-thumb absolute top-0 left-0 z-[1] size-7 rounded-full bg-card shadow-[0_2px_7px_rgba(0,0,0,0.12)] transition-[transform,background-color] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:size-[26px] motion-reduce:transition-none ${thumbState}`}
+          className={`theme-toggle-thumb absolute top-0 left-0 z-[1] size-7 rounded-[4px] border border-border bg-card transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:size-[26px] motion-reduce:transition-none ${thumbState}`}
         />
       </span>
     </button>

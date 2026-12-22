@@ -1,6 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 
-function Button({ text = "Let's Talk", onClick, href, type = 'button', className = '', disabled = false }) {
+const VARIANTS = {
+  solid: 'border-accent bg-accent text-[#121417]',
+  outline:
+    'border-border bg-transparent text-foreground hover:border-foreground active:border-foreground data-[tapped=true]:border-foreground',
+};
+
+function Button({
+  text = "Let's Talk",
+  onClick,
+  href,
+  type = 'button',
+  className = '',
+  disabled = false,
+  variant = 'solid',
+}) {
   const letters = text.split('');
 
   const [tapped, setTapped] = useState(false);
@@ -10,8 +24,6 @@ function Button({ text = "Let's Talk", onClick, href, type = 'button', className
     return () => clearTimeout(timerRef.current);
   }, []);
 
-  /* Touch and pen: play the hover animation for a moment after the tap.
-     Mouse users already get the real hover. */
   const handlePointerDown = (event) => {
     if (disabled || event.pointerType === 'mouse') return;
 
@@ -20,16 +32,17 @@ function Button({ text = "Let's Talk", onClick, href, type = 'button', className
     timerRef.current = setTimeout(() => setTapped(false), 700);
   };
 
-  const baseClasses =
-    'relative inline-grid cursor-pointer place-items-center overflow-hidden rounded-full border border-foreground bg-foreground px-[30px] py-[14px] font-[inherit] text-[13px] font-bold tracking-[0.5px] text-background uppercase no-underline [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60';
+  const baseClasses = `relative inline-grid cursor-pointer place-items-center overflow-hidden rounded-md border px-6 py-3 font-mono text-xs font-semibold tracking-[1px] uppercase no-underline transition-colors duration-200 [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none ${
+    VARIANTS[variant] || VARIANTS.solid
+  }`;
 
   const content = (
     <>
-      <span className="absolute inset-0 grid place-content-center bg-foreground text-background transition-transform duration-300 ease-[cubic-bezier(0.87,0,0.13,1)] group-hover:translate-y-full group-data-[tapped=true]:translate-y-full motion-reduce:transition-none">
+      <span className="absolute inset-0 grid place-content-center bg-inherit text-inherit transition-transform duration-300 ease-[cubic-bezier(0.87,0,0.13,1)] group-hover:translate-y-full group-data-[tapped=true]:translate-y-full motion-reduce:transition-none">
         {text}
       </span>
 
-      <span className="inline-flex text-background" aria-hidden="true">
+      <span className="inline-flex text-inherit" aria-hidden="true">
         {letters.map((letter, index) => (
           <span
             key={index}

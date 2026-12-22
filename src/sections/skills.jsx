@@ -6,7 +6,6 @@ import cssLogo from '../assets/skills/CSS.png';
 import javascriptLogo from '../assets/skills/js.webp';
 import reactLogo from '../assets/skills/react.png';
 import nodeLogo from '../assets/skills/nodejs.png';
-
 import gitLogo from '../assets/skills/git.png';
 import githubLogo from '../assets/skills/github.png';
 import vscodeLogo from '../assets/skills/vscode.png';
@@ -24,13 +23,9 @@ const logoMap = {
 };
 
 const ITEM_CLASS =
-  'relative isolate flex max-w-full items-center overflow-hidden rounded-xl bg-border p-px transition-transform duration-300 motion-safe:hover:-translate-y-[5px] motion-safe:active:-translate-y-[5px] motion-reduce:transition-none';
+  'flex max-w-full items-center overflow-hidden rounded-xl border border-border bg-card transition-[transform,border-color] duration-300 motion-safe:hover:-translate-y-[5px] motion-safe:hover:border-muted motion-safe:active:-translate-y-[5px] motion-reduce:transition-none';
 
-const SHINE_CLASS =
-  'pointer-events-none absolute inset-[-150%] -z-10 animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_260deg,color-mix(in_srgb,var(--accent)_40%,transparent)_290deg,var(--accent)_330deg,#ffffff_350deg,transparent_360deg)] motion-reduce:animate-none';
-
-const CONTENT_BASE =
-  'relative z-10 box-border flex min-w-0 items-center rounded-[11px] bg-card';
+const CONTENT_BASE = 'flex min-w-0 items-center bg-card';
 
 const CONTENT_TEXT = `${CONTENT_BASE} h-full w-full gap-[10px] px-4 py-3`;
 
@@ -64,7 +59,7 @@ function Skills() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
           >
-            <span className="text-xs tracking-[1px] text-accent">
+            <span className="font-mono text-xs tracking-[1px] text-accent">
               {String(index + 1).padStart(2, '0')}
             </span>
 
@@ -82,8 +77,6 @@ function Skills() {
                     key={technology}
                     title={technology}
                   >
-                    <div className={SHINE_CLASS} aria-hidden="true" />
-
                     <div className={logo ? CONTENT_LOGO : CONTENT_TEXT}>
                       {logo ? (
                         <img
@@ -92,7 +85,7 @@ function Skills() {
                           alt={`${technology} logo`}
                         />
                       ) : (
-                        <span className="text-sm text-foreground [overflow-wrap:anywhere]">
+                        <span className="font-mono text-[13px] text-foreground [overflow-wrap:anywhere]">
                           {technology}
                         </span>
                       )}

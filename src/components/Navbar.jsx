@@ -10,22 +10,18 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-const GLASS_TOP =
-  'min-h-[58px] border-border bg-[color-mix(in_srgb,var(--card)_82%,transparent)] shadow-[0_12px_35px_rgba(0,0,0,0.09)] [backdrop-filter:blur(18px)] [-webkit-backdrop-filter:blur(18px)] max-[767px]:min-h-[52px]';
-
-const SOLID_SCROLLED =
-  'min-h-[54px] border-border bg-card shadow-[0_8px_28px_rgba(0,0,0,0.12)] max-[767px]:min-h-[50px]';
-
 const HEADER_SHOWN = 'visible opacity-100 [transform:translateY(0)]';
 const HEADER_HIDDEN =
-  'invisible opacity-0 [transform:translateY(-150%)] motion-reduce:[transform:none]';
+  'invisible opacity-0 [transform:translateY(-100%)] motion-reduce:[transform:none]';
 
 const LINK_BASE =
-  'relative rounded-[30px] px-[13px] py-[9px] text-[0.88rem] font-semibold transition-[color,background-color,transform] duration-[250ms] active:[transform:scale(0.96)] max-[767px]:rounded-[13px] max-[767px]:px-4 max-[767px]:py-[13px] max-[767px]:text-[0.95rem] motion-reduce:transition-none';
+  'relative px-3 py-2 font-mono text-xs font-medium uppercase tracking-[1.5px] transition-colors duration-200 [-webkit-tap-highlight-color:transparent] max-[767px]:rounded-md max-[767px]:px-4 max-[767px]:py-[14px] max-[767px]:text-[13px] motion-reduce:transition-none';
 
-const LINK_ACTIVE = 'bg-surface text-accent';
+const LINK_ACTIVE =
+  'text-accent after:absolute after:inset-x-3 after:bottom-[2px] after:h-px after:bg-accent max-[767px]:bg-surface max-[767px]:after:hidden';
+
 const LINK_IDLE =
-  'text-muted hover:bg-surface hover:text-foreground active:bg-surface active:text-foreground';
+  'text-muted hover:text-foreground active:text-foreground max-[767px]:active:bg-surface';
 
 const MENU_OPEN =
   'max-[767px]:visible max-[767px]:pointer-events-auto max-[767px]:opacity-100 max-[767px]:[transform:translateY(0)]';
@@ -38,7 +34,6 @@ const BAR_BASE =
 function Navbar({ theme, setTheme }) {
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [scrollingDown, setScrollingDown] = useState(false);
   const [focused, setFocused] = useState(false);
 
@@ -50,8 +45,6 @@ function Navbar({ theme, setTheme }) {
 
     const handleScroll = () => {
       const y = Math.max(window.scrollY, 0);
-
-      setScrolled(y > 40);
 
       if (y < 80) {
         setScrollingDown(false);
@@ -135,7 +128,7 @@ function Navbar({ theme, setTheme }) {
 
   return (
     <header
-      className={`pointer-events-none fixed top-3 left-0 z-[1000] w-full px-6 transition-[transform,opacity,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-[767px]:top-[9px] max-[767px]:px-3 max-[380px]:px-[10px] motion-reduce:duration-200 ${
+      className={`fixed top-0 left-0 z-[1000] w-full border-b border-border bg-background transition-[transform,opacity,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-200 ${
         hidden ? HEADER_HIDDEN : HEADER_SHOWN
       }`}
     >
@@ -145,13 +138,11 @@ function Navbar({ theme, setTheme }) {
           if (event.target.matches(':focus-visible')) setFocused(true);
         }}
         onBlur={() => setFocused(false)}
-        className={`pointer-events-auto relative mx-auto flex w-[min(100%,1100px)] items-center justify-between gap-5 rounded-full border py-[6px] pr-[14px] pl-[22px] transition-[background-color,border-color,box-shadow,min-height] duration-[350ms] max-[767px]:gap-2 max-[767px]:pr-[10px] max-[767px]:pl-[17px] max-[380px]:pl-[15px] motion-reduce:transition-none ${
-          scrolled ? SOLID_SCROLLED : GLASS_TOP
-        }`}
+        className="flex h-16 w-full items-center justify-between gap-5 px-[8%] max-[767px]:h-14 max-[767px]:gap-2 max-[767px]:px-[7%]"
       >
         <a
           href="#home"
-          className="text-[1.35rem] font-extrabold tracking-[-1px] whitespace-nowrap text-foreground max-[767px]:text-[1.2rem] max-[380px]:text-[1.1rem]"
+          className="text-[1.35rem] font-extrabold tracking-[-1px] whitespace-nowrap text-foreground max-[767px]:text-[1.2rem]"
           onClick={() => handleNavigation('home')}
         >
           Jeevan<span className="text-accent">.A</span>
@@ -159,7 +150,7 @@ function Navbar({ theme, setTheme }) {
 
         <nav
           id="navbar-menu"
-          className={`flex items-center justify-center gap-2 transition-[opacity,transform,visibility] duration-[220ms] max-[767px]:absolute max-[767px]:top-[calc(100%+10px)] max-[767px]:right-0 max-[767px]:left-0 max-[767px]:flex-col max-[767px]:items-stretch max-[767px]:gap-[5px] max-[767px]:rounded-[22px] max-[767px]:border max-[767px]:border-border max-[767px]:bg-card max-[767px]:p-3 max-[767px]:shadow-[0_14px_35px_rgba(0,0,0,0.12)] motion-reduce:transition-none ${
+          className={`flex items-center justify-center gap-2 transition-[opacity,transform,visibility] duration-[220ms] max-[767px]:absolute max-[767px]:top-full max-[767px]:right-0 max-[767px]:left-0 max-[767px]:flex-col max-[767px]:items-stretch max-[767px]:gap-1 max-[767px]:border-y max-[767px]:border-border max-[767px]:bg-card max-[767px]:px-[7%] max-[767px]:py-3 motion-reduce:transition-none ${
             menuOpen ? MENU_OPEN : MENU_CLOSED
           }`}
         >
@@ -193,7 +184,7 @@ function Navbar({ theme, setTheme }) {
 
         <button
           type="button"
-          className="hidden h-11 w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full bg-transparent p-0 [-webkit-tap-highlight-color:transparent] transition-[background-color,transform] duration-[250ms] active:bg-surface active:[transform:scale(0.9)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-2 max-[767px]:flex motion-reduce:transition-none"
+          className="hidden h-11 w-11 shrink-0 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-md bg-transparent p-0 [-webkit-tap-highlight-color:transparent] transition-[background-color,transform] duration-[250ms] active:bg-surface active:[transform:scale(0.9)] focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-accent focus-visible:outline-offset-2 max-[767px]:flex motion-reduce:transition-none"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
           aria-controls="navbar-menu"

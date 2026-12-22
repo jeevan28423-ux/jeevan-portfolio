@@ -5,7 +5,9 @@ import githubLogo from '../assets/skills/github.png';
 import linkedinLogo from '../assets/skills/linkedin.png';
 import instagramLogo from '../assets/skills/instagram.png';
 
+
 const INSTAGRAM_URL = 'https://www.instagram.com/jeevan_a2/';
+
 
 const CONTACT_LINKS = [
   {
@@ -34,43 +36,54 @@ const CONTACT_LINKS = [
   },
 ];
 
+
 const LINK_CLASS =
-  'group flex w-fit max-w-full items-center gap-[13px] text-sm text-foreground [overflow-wrap:anywhere] [-webkit-tap-highlight-color:transparent] transition-[color,translate,scale] duration-300 hover:translate-x-[5px] hover:text-accent active:scale-[0.97] active:text-accent focus-visible:rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none';
+  'group flex w-fit max-w-full items-center gap-[13px] text-sm text-foreground [overflow-wrap:anywhere] [-webkit-tap-highlight-color:transparent] transition-[color,translate,scale] duration-300 hover:translate-x-[5px] hover:text-accent active:scale-[0.97] active:text-accent focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none';
+
 
 const ICON_CLASS =
-  'grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border border-border text-foreground transition-[color,border-color,background-color] duration-300 group-hover:border-accent group-hover:bg-surface group-hover:text-accent group-active:border-accent group-active:text-accent motion-reduce:transition-none';
+  'grid h-9 w-9 shrink-0 place-items-center rounded-md border border-border bg-card transition-[border-color] duration-300 group-hover:border-accent group-active:border-accent motion-reduce:transition-none';
+
 
 const ARROW_CLASS =
-  'text-[13px] text-muted transition-colors duration-300 group-hover:text-accent group-active:text-accent motion-reduce:transition-none';
+  'font-mono text-[13px] text-muted transition-colors duration-300 group-hover:text-accent group-active:text-accent motion-reduce:transition-none';
 
-const LABEL_CLASS = 'mb-2 block text-sm text-foreground';
+
+const LABEL_CLASS =
+  'mb-2 block font-mono text-[11px] tracking-[1px] text-muted uppercase';
+
 
 const INPUT_CLASS =
-  'w-full rounded-[9px] border border-border bg-background px-[15px] py-[14px] text-sm text-foreground outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-muted placeholder:opacity-70 focus:border-accent focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_15%,transparent)]';
+  'w-full rounded-md border border-border bg-background px-[15px] py-[14px] text-sm text-foreground outline-none transition-[border-color] duration-300 placeholder:text-muted placeholder:opacity-70 focus:border-accent motion-reduce:transition-none';
 
-const BEAM_CLASS =
-  'pointer-events-none absolute inset-[-50%] -z-20 bg-[conic-gradient(from_0deg,transparent_0deg,transparent_290deg,var(--accent)_325deg,#ffffff_345deg,transparent_360deg)]';
 
 function Contact() {
   const reduceMotion = useReducedMotion();
 
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
+
     const form = e.currentTarget;
     const data = new FormData(form);
+
 
     const name = data.get('name');
     const email = data.get('email');
     const subject = data.get('subject');
     const message = data.get('message');
 
+
     const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
 
     const mailto = `mailto:jeevan28423@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
+
     window.location.href = mailto;
   };
+
 
   return (
     <section
@@ -79,14 +92,15 @@ function Contact() {
     >
       <motion.div
         className="mb-[70px] max-[768px]:mb-[45px]"
-        initial={{ opacity: 0, y: 25 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 25 }}
+        whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
       >
-        <p className="mb-[25px] text-xs font-semibold tracking-[2px] text-accent">
+        <p className="mb-[25px] font-mono text-xs font-semibold tracking-[2px] text-accent">
           GET IN TOUCH
         </p>
+
 
         <h2 className="text-[clamp(38px,5vw,62px)] leading-[1.15] font-bold tracking-[-2.5px] text-foreground max-[768px]:text-[clamp(36px,9vw,48px)] max-[768px]:tracking-[-1.5px] max-[480px]:text-[35px]">
           Let's create something
@@ -95,22 +109,25 @@ function Contact() {
         </h2>
       </motion.div>
 
+
       <div className="grid grid-cols-[0.85fr_1.15fr] items-start gap-20 max-[900px]:grid-cols-1 max-[900px]:gap-[45px]">
         <motion.div
-          initial={{ opacity: 0, x: -25 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={reduceMotion ? false : { opacity: 0, x: -25 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <h3 className="mb-[18px] text-[27px] font-bold text-foreground">
+          <h3 className="mb-[18px] text-[27px] font-bold tracking-[-0.8px] text-foreground">
             Have an idea?
           </h3>
+
 
           <p className="mb-[35px] max-w-[420px] text-base leading-[1.9] text-muted max-[900px]:max-w-[600px]">
             I'm always interested in exploring new ideas,
             collaborating on projects and connecting with
             people who love building things.
           </p>
+
 
           <div className="flex flex-col gap-[18px]">
             {CONTACT_LINKS.map((item) => (
@@ -131,7 +148,9 @@ function Contact() {
                   />
                 </span>
 
+
                 {item.label}
+
 
                 {item.external && (
                   <span className={ARROW_CLASS}>↗</span>
@@ -140,28 +159,22 @@ function Contact() {
             ))}
           </div>
 
-          <div className="mt-[45px] flex items-center gap-[10px] text-xs text-muted">
-            <span className="h-2 w-2 rounded-full bg-[#36b978] shadow-[0_0_10px_#36b97880]" />
+
+          <div className="mt-[45px] flex items-center gap-[10px] font-mono text-xs text-muted">
+            <span className="h-2 w-2 rounded-full bg-[#36b978]" />
             Open to opportunities and collaborations
           </div>
         </motion.div>
 
+
         <motion.form
-          className="relative isolate flex flex-col gap-[22px] overflow-hidden rounded-2xl border border-transparent bg-transparent p-[30px] max-[768px]:p-[22px]"
+          className="flex flex-col gap-[22px] rounded-lg border border-border bg-card p-8 max-[768px]:p-[22px]"
           onSubmit={handleSubmit}
-          initial={{ opacity: 0, x: 25 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={reduceMotion ? false : { opacity: 0, x: 25 }}
+          whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
         >
-          <motion.div
-            className={BEAM_CLASS}
-            animate={reduceMotion ? undefined : { rotate: 360 }}
-            transition={{ duration: 8, ease: 'linear', repeat: Infinity }}
-          />
-
-          <div className="pointer-events-none absolute inset-px -z-10 rounded-[15px] bg-card" />
-
           <div>
             <label className={LABEL_CLASS} htmlFor="contact-name">
               Your name
@@ -172,9 +185,11 @@ function Contact() {
               name="name"
               type="text"
               placeholder="Enter your name"
+              autoComplete="name"
               required
             />
           </div>
+
 
           <div>
             <label className={LABEL_CLASS} htmlFor="contact-email">
@@ -186,9 +201,11 @@ function Contact() {
               name="email"
               type="email"
               placeholder="Enter your email"
+              autoComplete="email"
               required
             />
           </div>
+
 
           <div>
             <label className={LABEL_CLASS} htmlFor="contact-subject">
@@ -204,6 +221,7 @@ function Contact() {
             />
           </div>
 
+
           <div>
             <label className={LABEL_CLASS} htmlFor="contact-message">
               Your message
@@ -218,15 +236,17 @@ function Contact() {
             />
           </div>
 
+
           <Button
             text="Send Message"
             type="submit"
-            className="mt-[5px] w-full px-[22px]! py-[15px]! text-[13px]!"
+            className="mt-[5px] w-full"
           />
         </motion.form>
       </div>
     </section>
   );
 }
+
 
 export default Contact;
